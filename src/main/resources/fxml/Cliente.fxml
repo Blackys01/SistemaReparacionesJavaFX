@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="550.0" prefWidth="750.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sistema.reparaciones.controller.ClienteController">
+    <children>
+        <VBox spacing="15.0" layoutX="20.0" layoutY="15.0" prefWidth="710.0">
+            <Label text="Gestión de Clientes" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+            <GridPane hgap="10.0" vgap="10.0">
+                <Label text="Nombre:" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtNombre" prefWidth="250.0" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Teléfono:" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtTelefono" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Correo:" GridPane.rowIndex="2"/>
+                <TextField fx:id="txtCorreo" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            </GridPane>
+            <HBox spacing="10.0">
+                <Button fx:id="btnGuardar" onAction="#guardarCliente" text="Guardar"/>
+                <Button fx:id="bntActualizar" onAction="#actualizarCliente" text="Actualizar"/>
+                <Button fx:id="btnEliminar" onAction="#eliminarCliente" text="Eliminar"/>
+            </HBox>
+            <TableView fx:id="tablaCliente" onMouseClicked="#seleccionarCliente" prefHeight="300.0">
+                <columns>
+                    <TableColumn fx:id="columnaid" text="ID" prefWidth="70.0"/>
+                    <TableColumn fx:id="columnaNombre" text="Nombre" prefWidth="220.0"/>
+                    <TableColumn fx:id="columnaTelefono" text="Teléfono" prefWidth="180.0"/>
+                    <TableColumn fx:id="columnaCorreo" text="Correo" prefWidth="240.0"/>
+                </columns>
+            </TableView>
+            <HBox alignment="CENTER_RIGHT">
+                <Button fx:id="btnVolver" onAction="#volver" text="Volver"/>
+            </HBox>
+        </VBox>
+    </children>
+</AnchorPane>

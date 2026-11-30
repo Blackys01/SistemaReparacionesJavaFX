@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="750.0" prefWidth="1050.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.sistema.reparaciones.controller.ReparacionesController">
+    <children>
+        <VBox layoutX="15.0" layoutY="15.0" prefWidth="1020.0" spacing="12.0">
+            <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Gestión de Reparaciones" />
+
+            <GridPane hgap="10.0" vgap="10.0">
+                <Label text="Equipo:" />
+                <ComboBox fx:id="cbEquipo" prefWidth="220.0" GridPane.columnIndex="1" />
+                <Label text="Técnico:" GridPane.columnIndex="2" />
+                <ComboBox fx:id="cbTecnico" prefWidth="220.0" GridPane.columnIndex="3" />
+
+                <Label text="Fecha de ingreso:" GridPane.rowIndex="1" />
+                <DatePicker fx:id="dpFechaIngreso" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Label text="Fecha de inicio:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                <DatePicker fx:id="dpFechaInicio" prefWidth="220.0" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                <Label text="Fecha de finalización:" GridPane.rowIndex="2" />
+                <DatePicker fx:id="dpFechaFinalizacion" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <Label text="Tiempo estimado:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                <TextField fx:id="txtTiempoEstimado" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+
+                <Label text="Estado:" GridPane.rowIndex="3" />
+                <ComboBox fx:id="cbEstado" prefWidth="220.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                <Label text="Tipo de reparación:" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                <TextField fx:id="txtTipoReparacion" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+
+                <Label text="Costo de mano de obra:" GridPane.rowIndex="4" />
+                <TextField fx:id="txtCostoManoObra" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                <Label text="Costo total:" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+                <TextField fx:id="txtCostoTotal" GridPane.columnIndex="3" GridPane.rowIndex="4" />
+            <columnConstraints>
+               <ColumnConstraints />
+               <ColumnConstraints />
+               <ColumnConstraints />
+               <ColumnConstraints />
+            </columnConstraints>
+            <rowConstraints>
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+            </rowConstraints>
+            </GridPane>
+
+            <Label text="Problema reportado:" />
+            <TextArea fx:id="txtProblemaReportado" prefHeight="70.0" wrapText="true" />
+
+            <Label text="Estado físico al ingreso:" />
+            <TextArea fx:id="txtEstadoFisicoIngreso" prefHeight="70.0" wrapText="true" />
+
+            <HBox spacing="10.0">
+                <Button fx:id="btnGuardar" text="Guardar" />
+                <Button fx:id="btnActualizar" text="Actualizar" />
+                <Button fx:id="btnEliminar" text="Eliminar" />
+                <Button fx:id="btnLimpiar" text="Limpiar" />
+            </HBox>
+
+            <TableView fx:id="tablaReparaciones" prefHeight="250.0">
+                <columns>
+                    <TableColumn fx:id="colReparacionId" prefWidth="60.0" text="ID" />
+                    <TableColumn fx:id="colEquipo" prefWidth="130.0" text="Equipo" />
+                    <TableColumn fx:id="colTecnico" prefWidth="130.0" text="Técnico" />
+                    <TableColumn fx:id="colFechaIngreso" prefWidth="110.0" text="Fecha ingreso" />
+                    <TableColumn fx:id="colFechaInicio" prefWidth="110.0" text="Fecha inicio" />
+                    <TableColumn fx:id="colFechaFinalizacion" prefWidth="130.0" text="Fecha finalización" />
+                    <TableColumn fx:id="colTiempoEstimado" prefWidth="110.0" text="Tiempo estimado" />
+                    <TableColumn fx:id="colEstado" prefWidth="100.0" text="Estado" />
+                    <TableColumn fx:id="colTipoReparacion" prefWidth="130.0" text="Tipo reparación" />
+                    <TableColumn fx:id="colCostoTotal" prefWidth="100.0" text="Costo total" />
+                </columns>
+            </TableView>
+
+            <HBox alignment="CENTER_RIGHT">
+                <Button fx:id="btnVolver" onAction="#volver" text="Volver" />
+            </HBox>
+        </VBox>
+    </children>
+</AnchorPane>

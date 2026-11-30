@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sistema.reparaciones.controller.EquipoController">
+    <children>
+        <VBox spacing="12.0" layoutX="20.0" layoutY="15.0" prefWidth="760.0">
+            <Label text="Gestión de Equipos" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+            <GridPane hgap="10.0" vgap="10.0">
+                <Label text="Cliente:"/>
+                <ComboBox fx:id="cmbCliente" prefWidth="250.0" GridPane.columnIndex="1"/>
+                <Label text="Tipo de equipo:" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtTipoEquipo" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Marca:" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtMarca" prefWidth="150.0" GridPane.columnIndex="3"/>
+                <Label text="Modelo:" GridPane.rowIndex="2"/>
+                <TextField fx:id="txtModelo" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                <Label text="Descripción:" GridPane.rowIndex="3"/>
+                <TextArea fx:id="txtDescripcion" prefHeight="70.0" prefWidth="250.0" GridPane.columnIndex="1"
+                          GridPane.rowIndex="3"/>
+            </GridPane>
+            <HBox spacing="10.0">
+                <Button fx:id="btnGuardar" onAction="#guardarEquipo" text="Guardar"/>
+                <Button fx:id="btnActualizar" onAction="#actualizarEquipo" text="Actualizar"/>
+                <Button fx:id="btnEliminar" onAction="#eliminarEquipo" text="Eliminar"/>
+                <Button fx:id="btnLimpiar" onAction="#limpiar" text="Limpiar"/>
+            </HBox>
+            <TableView fx:id="tablaEquipo" prefHeight="300.0">
+                <columns>
+                    <TableColumn fx:id="columnaId" text="ID" prefWidth="60.0"/>
+                    <TableColumn fx:id="columnaCliente" text="Cliente" prefWidth="180.0"/>
+                    <TableColumn fx:id="columnaTipo" text="Tipo" prefWidth="140.0"/>
+                    <TableColumn fx:id="columnaMarca" text="Marca" prefWidth="140.0"/>
+                    <TableColumn fx:id="columnaModelo" text="Modelo" prefWidth="140.0"/>
+                </columns>
+            </TableView>
+            <HBox alignment="CENTER_RIGHT">
+                <Button fx:id="btnVolver" onAction="#volver" text="Volver"/>
+            </HBox>
+        </VBox>
+    </children>
+</AnchorPane>
