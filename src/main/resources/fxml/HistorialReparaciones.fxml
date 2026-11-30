@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.sistema.reparaciones.controller.HistorialReparacionesController">
+
+    <VBox spacing="15"
+          AnchorPane.topAnchor="20"
+          AnchorPane.bottomAnchor="20"
+          AnchorPane.leftAnchor="20"
+          AnchorPane.rightAnchor="20">
+
+        <Label text="Historial de reparaciones y costos"
+               style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+        <TableView fx:id="tablaHistorial" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                <TableColumn fx:id="colCliente" text="Cliente" prefWidth="140"/>
+                <TableColumn fx:id="colEquipo" text="Equipo" prefWidth="140"/>
+                <TableColumn fx:id="colTecnico" text="Técnico" prefWidth="130"/>
+                <TableColumn fx:id="colTipo" text="Tipo de reparación" prefWidth="130"/>
+                <TableColumn fx:id="colIngreso" text="Ingreso" prefWidth="100"/>
+                <TableColumn fx:id="colFinalizacion" text="Finalización" prefWidth="110"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+                <TableColumn fx:id="colManoObra" text="Mano de obra" prefWidth="110"/>
+                <TableColumn fx:id="colTotal" text="Costo total" prefWidth="110"/>
+            </columns>
+        </TableView>
+
+        <HBox spacing="10">
+            <Button text="Actualizar historial" onAction="#actualizarHistorial"/>
+            <Button text="Volver" onAction="#volver"/>
+        </HBox>
+
+    </VBox>
+</AnchorPane>

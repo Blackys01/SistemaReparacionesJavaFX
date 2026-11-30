@@ -12,6 +12,9 @@ public class PrincipalController {
     @FXML private Button btnEquipos;
     @FXML private Button btnTecnicos;
     @FXML private Button btnReparaciones;
+    @FXML private Button btnReportes;
+    @FXML private Button btnReporteTecnico;
+    @FXML private Button btnHistorial;
     private Conexion conexion;
     public void setConexion(Conexion conexion) {
         this.conexion = conexion;
@@ -82,6 +85,62 @@ public class PrincipalController {
             Stage stage = new Stage();
             stage.setScene(new Scene(root));
             stage.setTitle("Reparaciones");
+            stage.show();
+            ventanaPrincipal.hide();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    @FXML
+    private void abrirReporteEstado() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/fxml/ReporteEstado.fxml"));
+            Parent root = loader.load();
+            ReporteEstadoController controller = loader.getController();
+            controller.configurarConexion(conexion);
+            Stage ventanaPrincipal = (Stage) btnReportes.getScene().getWindow();
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Reporte de reparaciones por estado");
+            stage.show();
+            ventanaPrincipal.hide();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    @FXML
+    private void abrirReporteTecnico() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/fxml/ReporteTecnico.fxml"));
+            Parent root = loader.load();
+            ReporteTecnicoController controller = loader.getController();
+            controller.configurarConexion(conexion);
+            Stage ventanaPrincipal = (Stage) btnReporteTecnico.getScene().getWindow();
+            controller.configurarVentanaPrincipal(ventanaPrincipal);
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Reporte de reparaciones por técnico");
+            stage.show();
+            ventanaPrincipal.hide();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    @FXML
+    private void abrirHistorial() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/fxml/HistorialReparaciones.fxml"));
+            Parent root = loader.load();
+            HistorialReparacionesController controller = loader.getController();
+            controller.configurarConexion(conexion);
+            Stage ventanaPrincipal = (Stage) btnHistorial.getScene().getWindow();
+            controller.configurarVentanaPrincipal(ventanaPrincipal);
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Historial de reparaciones y costos");
             stage.show();
             ventanaPrincipal.hide();
         } catch (IOException e) {

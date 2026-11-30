@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.sistema.reparaciones.controller.ReporteTecnicoController">
+    <VBox spacing="15"
+          AnchorPane.topAnchor="20"
+          AnchorPane.bottomAnchor="20"
+          AnchorPane.leftAnchor="20"
+          AnchorPane.rightAnchor="20">
+
+        <Label text="Reporte de reparaciones por técnico"
+               style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+        <TableView fx:id="tablaReporte" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colTecnico" text="ID Técnico" prefWidth="90"/>
+                <TableColumn fx:id="colTotal" text="Total" prefWidth="80"/>
+                <TableColumn fx:id="colPendientes" text="Pendientes" prefWidth="100"/>
+                <TableColumn fx:id="colEnProceso" text="En proceso" prefWidth="100"/>
+                <TableColumn fx:id="colTerminadas" text="Terminadas" prefWidth="100"/>
+                <TableColumn fx:id="colCanceladas" text="Canceladas" prefWidth="100"/>
+            </columns>
+        </TableView>
+
+        <HBox spacing="10">
+            <Button text="Actualizar reporte" onAction="#actualizarReporte"/>
+            <Button text="Volver" onAction="#volver"/>
+        </HBox>
+
+    </VBox>
+</AnchorPane>

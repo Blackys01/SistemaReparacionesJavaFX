@@ -32,37 +32,103 @@ public class TecnicoDAO {
     }
     public void insertarTecnico(String nombre, String especialidad, String telefono) {
         String sql = "INSERT INTO tecnico (nombre, especialidad, telefono) VALUES (?, ?, ?)";
-        try (Connection conn = conexion.Conectar();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, nombre);
-            ps.setString(2, especialidad);
-            ps.setString(3, telefono);
-            ps.executeUpdate();
+        Connection conn = null;
+        try {
+            conn = conexion.Conectar();
+            conn.setAutoCommit(false);
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setString(1, nombre);
+                ps.setString(2, especialidad);
+                ps.setString(3, telefono);
+                ps.executeUpdate();
+            }
+            conn.commit();
+            System.out.println("Transacción de inserción de técnico confirmada.");
         } catch (SQLException e) {
+            try {
+                if (conn != null) {
+                    conn.rollback();
+                    System.out.println("Transacción de inserción de técnico revertida.");
+                }
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
             e.printStackTrace();
+        } finally {
+            try {
+                if (conn != null) {
+                    conn.close();
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
         }
     }
     public void actualizarTecnico(int tecnicoId, String nombre, String especialidad, String telefono) {
         String sql = "UPDATE tecnico SET nombre = ?, especialidad = ?, telefono = ? WHERE tecnico_id = ?";
-        try (Connection conn = conexion.Conectar();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, nombre);
-            ps.setString(2, especialidad);
-            ps.setString(3, telefono);
-            ps.setInt(4, tecnicoId);
-            ps.executeUpdate();
+        Connection conn = null;
+        try {
+            conn = conexion.Conectar();
+            conn.setAutoCommit(false);
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setString(1, nombre);
+                ps.setString(2, especialidad);
+                ps.setString(3, telefono);
+                ps.setInt(4, tecnicoId);
+                ps.executeUpdate();
+            }
+            conn.commit();
+            System.out.println("Transacción de actualización de técnico confirmada.");
         } catch (SQLException e) {
+            try {
+                if (conn != null) {
+                    conn.rollback();
+                    System.out.println("Transacción de actualización de técnico revertida.");
+                }
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
             e.printStackTrace();
+        } finally {
+            try {
+                if (conn != null) {
+                    conn.close();
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
         }
     }
     public void eliminarTecnico(int tecnicoId) {
         String sql = "DELETE FROM tecnico WHERE tecnico_id = ?";
-        try (Connection conn = conexion.Conectar();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, tecnicoId);
-            ps.executeUpdate();
+        Connection conn = null;
+        try {
+            conn = conexion.Conectar();
+            conn.setAutoCommit(false);
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setInt(1, tecnicoId);
+                ps.executeUpdate();
+            }
+            conn.commit();
+            System.out.println("Transacción de eliminación de técnico confirmada.");
         } catch (SQLException e) {
+            try {
+                if (conn != null) {
+                    conn.rollback();
+                    System.out.println("Transacción de eliminación de técnico revertida.");
+                }
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
             e.printStackTrace();
+        } finally {
+            try {
+                if (conn != null) {
+                    conn.close();
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
         }
     }
 }

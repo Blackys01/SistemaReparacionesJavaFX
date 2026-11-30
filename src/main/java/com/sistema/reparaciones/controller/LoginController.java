@@ -28,7 +28,7 @@ public class LoginController {
  UsuarioDAO usuarioDAO = new UsuarioDAO(conexion);
         if (usuarioDAO.validarUsuario(nombreUsuario,password)) {
             try {
-                FXMLLoader cargar = new FXMLLoader(getClass().getResource("/fxml/principal.fxml"));
+                FXMLLoader cargar = new FXMLLoader(getClass().getResource("/fxml/Principal.fxml"));
                 Parent raiz = cargar.load();
                 PrincipalController principalController = cargar.getController();
                 principalController.setConexion(conexion);

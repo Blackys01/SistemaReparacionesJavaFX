@@ -36,41 +36,109 @@ public class EquipoDAO {
     }
     public void insertarEquipo(int clienteId, String tipoEquipo, String marca, String modelo, String descripcion) {
         String sql = "INSERT INTO equipo (cliente_id, tipo_equipo, marca, modelo, descripcion) VALUES (?, ?, ?, ?, ?)";
-        try (Connection conn = conexion.Conectar();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, clienteId);
-            ps.setString(2, tipoEquipo);
-            ps.setString(3, marca);
-            ps.setString(4, modelo);
-            ps.setString(5, descripcion);
-            ps.executeUpdate();
+        Connection conn = null;
+        try {
+            conn = conexion.Conectar();
+            conn.setAutoCommit(false);
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setInt(1, clienteId);
+                ps.setString(2, tipoEquipo);
+                ps.setString(3, marca);
+                ps.setString(4, modelo);
+                ps.setString(5, descripcion);
+                ps.executeUpdate();
+            }
+            conn.commit();
+            System.out.println("Transacción de inserción de equipo confirmada.");
         } catch (SQLException e) {
+            try {
+                if (conn != null) {
+                    conn.rollback();
+                    System.out.println("Transacción de inserción de equipo revertida.");
+                }
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
             e.printStackTrace();
+
+        } finally {
+            try {
+                if (conn != null) {
+                    conn.close();
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
         }
     }
     public void actualizarEquipo(int equipoId, int clienteId, String tipoEquipo, String marca, String modelo, String descripcion) {
-        String sql = "UPDATE equipo SET cliente_id = ?, tipo_equipo = ?, marca = ?, modelo = ?, descripcion = ? WHERE equipo_id = ?";
-        try (Connection conn = conexion.Conectar();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, clienteId);
-            ps.setString(2, tipoEquipo);
-            ps.setString(3, marca);
-            ps.setString(4, modelo);
-            ps.setString(5, descripcion);
-            ps.setInt(6, equipoId);
-            ps.executeUpdate();
+        String sql = "UPDATE equipo SET cliente_id = ?, tipo_equipo = ?, " +
+                "marca = ?, modelo = ?, descripcion = ? WHERE equipo_id = ?";
+        Connection conn = null;
+        try {
+            conn = conexion.Conectar();
+            conn.setAutoCommit(false);
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setInt(1, clienteId);
+                ps.setString(2, tipoEquipo);
+                ps.setString(3, marca);
+                ps.setString(4, modelo);
+                ps.setString(5, descripcion);
+                ps.setInt(6, equipoId);
+                ps.executeUpdate();
+            }
+            conn.commit();
+            System.out.println("Transacción de actualización de equipo confirmada.");
         } catch (SQLException e) {
+            try {
+                if (conn != null) {
+                    conn.rollback();
+                    System.out.println("Transacción de actualización de equipo revertida.");
+                }
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
             e.printStackTrace();
+        } finally {
+            try {
+                if (conn != null) {
+                    conn.close();
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
         }
     }
     public void eliminarEquipo(int equipoId) {
         String sql = "DELETE FROM equipo WHERE equipo_id = ?";
-        try (Connection conn = conexion.Conectar();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, equipoId);
-            ps.executeUpdate();
+        Connection conn = null;
+        try {
+            conn = conexion.Conectar();
+            conn.setAutoCommit(false);
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setInt(1, equipoId);
+                ps.executeUpdate();
+            }
+            conn.commit();
+            System.out.println("Transacción de eliminación de equipo confirmada.");
         } catch (SQLException e) {
+            try {
+                if (conn != null) {
+                    conn.rollback();
+                    System.out.println("Transacción de eliminación de equipo revertida.");
+                }
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
             e.printStackTrace();
+        } finally {
+            try {
+                if (conn != null) {
+                    conn.close();
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
         }
     }
 }

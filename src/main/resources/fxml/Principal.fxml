@@ -20,6 +20,12 @@
                             prefHeight="60.0" GridPane.rowIndex="1"/>
                     <Button fx:id="btnReparaciones" onAction="#abrirReparaciones" text="Reparaciones" prefWidth="180.0"
                             prefHeight="60.0" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Button fx:id="btnReportes" onAction="#abrirReporteEstado" text="Reportes" prefWidth="180.0"
+                            prefHeight="60.0" GridPane.rowIndex="2"/>
+                    <Button fx:id="btnReporteTecnico" onAction="#abrirReporteTecnico" text="Reporte por técnico" prefWidth="180.0" prefHeight="60.0" GridPane.columnIndex="1"
+                            GridPane.rowIndex="2"/>
+                    <Button fx:id="btnHistorial" onAction="#abrirHistorial" text="Historial y costos" prefWidth="180.0" prefHeight="60.0"
+                            GridPane.rowIndex="3"/>
                 </GridPane>
             </center>
         </BorderPane>

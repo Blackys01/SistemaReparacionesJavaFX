@@ -67,10 +67,10 @@
             <TextArea fx:id="txtEstadoFisicoIngreso" prefHeight="70.0" wrapText="true" />
 
             <HBox spacing="10.0">
-                <Button fx:id="btnGuardar" text="Guardar" />
-                <Button fx:id="btnActualizar" text="Actualizar" />
-                <Button fx:id="btnEliminar" text="Eliminar" />
-                <Button fx:id="btnLimpiar" text="Limpiar" />
+                <Button fx:id="btnGuardar" onAction="#guardarReparacion" text="Guardar"/>
+                <Button fx:id="btnActualizar" onAction="#actualizarReparacion" text="Actualizar"/>
+                <Button fx:id="btnEliminar" onAction="#eliminarReparacion" text="Eliminar"/>
+                <Button fx:id="btnLimpiar" onAction="#limpiarCampos" text="Limpiar"/>
             </HBox>
 
             <TableView fx:id="tablaReparaciones" prefHeight="250.0">
