@@ -43,8 +43,8 @@
 
                 <Label text="Costo de mano de obra:" GridPane.rowIndex="4" />
                 <TextField fx:id="txtCostoManoObra" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                <Label text="Costo total:" GridPane.columnIndex="2" GridPane.rowIndex="4" />
-                <TextField fx:id="txtCostoTotal" GridPane.columnIndex="3" GridPane.rowIndex="4" />
+                <Label text="Costo total (mano de obra + piezas):" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+                <TextField fx:id="txtCostoTotal" editable="false" promptText="Se calcula automáticamente" GridPane.columnIndex="3" GridPane.rowIndex="4" />
             <columnConstraints>
                <ColumnConstraints />
                <ColumnConstraints />
@@ -71,6 +71,9 @@
                 <Button fx:id="btnActualizar" onAction="#actualizarReparacion" text="Actualizar"/>
                 <Button fx:id="btnEliminar" onAction="#eliminarReparacion" text="Eliminar"/>
                 <Button fx:id="btnLimpiar" onAction="#limpiarCampos" text="Limpiar"/>
+                <Button fx:id="btnIniciar" onAction="#iniciarReparacion" text="Iniciar reparación"/>
+                <Button fx:id="btnFinalizar" onAction="#finalizarReparacion" text="Finalizar reparación"/>
+                <Button fx:id="btnPiezas" onAction="#abrirPiezasUsadas" text="Piezas usadas..."/>
             </HBox>
 
             <TableView fx:id="tablaReparaciones" prefHeight="250.0">

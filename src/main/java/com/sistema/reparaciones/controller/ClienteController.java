@@ -1,5 +1,6 @@
 package com.sistema.reparaciones.controller;
 
+import com.sistema.reparaciones.dao.DAOException;
 import com.sistema.reparaciones.dao.ClienteDAO;
 import com.sistema.reparaciones.database.Conexion;
 import com.sistema.reparaciones.model.Cliente;
@@ -125,7 +126,12 @@ public class ClienteController {
             alerta.showAndWait();
             return;
         }
-        clienteDAO.insertarCliente(nombre, telefono, correo);
+        try {
+            clienteDAO.insertarCliente(nombre, telefono, correo);
+        } catch (DAOException ex) {
+            mostrarError(ex.getMessage());
+            return;
+        }
         cargarClientes();
         txtNombre.clear();
         txtTelefono.clear();
@@ -154,12 +160,17 @@ public class ClienteController {
             alerta.showAndWait();
             return;
         }
-        clienteDAO.actualizarCliente(
+        try {
+            clienteDAO.actualizarCliente(
                 clienteSeleccionado.getClienteId(),
                 nombre,
                 telefono,
                 correo
         );
+        } catch (DAOException ex) {
+            mostrarError(ex.getMessage());
+            return;
+        }
 
         cargarClientes();
         txtNombre.clear();
@@ -195,7 +206,12 @@ public class ClienteController {
                         + clienteSeleccionado.getNombre() + "?");
         var resultado = confirmacion.showAndWait();
         if (resultado.isPresent() && resultado.get() == javafx.scene.control.ButtonType.OK) {
-            clienteDAO.eliminarCliente(clienteSeleccionado.getClienteId());
+            try {
+                clienteDAO.eliminarCliente(clienteSeleccionado.getClienteId());
+            } catch (DAOException ex) {
+                mostrarError(ex.getMessage());
+                return;
+            }
             cargarClientes();
             txtNombre.clear();
             txtTelefono.clear();
@@ -214,5 +230,13 @@ public class ClienteController {
         if (ventanaPrincipal != null) {
             ventanaPrincipal.show();
         }
+    }
+
+    private void mostrarError(String mensaje) {
+        Alert alerta = new Alert(Alert.AlertType.ERROR);
+        alerta.setTitle("Error");
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensaje);
+        alerta.showAndWait();
     }
 }

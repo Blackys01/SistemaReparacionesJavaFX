@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<AnchorPane prefHeight="500.0" prefWidth="900.0" xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.sistema.reparaciones.controller.ReportePiezasController">
+    <VBox spacing="15"
+          AnchorPane.topAnchor="20"
+          AnchorPane.bottomAnchor="20"
+          AnchorPane.leftAnchor="20"
+          AnchorPane.rightAnchor="20">
+
+        <Label text="Reporte de piezas utilizadas por reparación"
+               style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+        <TableView fx:id="tablaReporte" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colReparacion" text="Reparación" prefWidth="90"/>
+                <TableColumn fx:id="colEquipo" text="Equipo" prefWidth="160"/>
+                <TableColumn fx:id="colPieza" text="Pieza" prefWidth="170"/>
+                <TableColumn fx:id="colCantidad" text="Cantidad" prefWidth="80"/>
+                <TableColumn fx:id="colPrecio" text="Precio unit." prefWidth="90"/>
+                <TableColumn fx:id="colSubtotal" text="Subtotal" prefWidth="90"/>
+                <TableColumn fx:id="colMotivo" text="Motivo del cambio" prefWidth="200"/>
+            </columns>
+        </TableView>
+
+        <Label fx:id="lblTotal" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+        <HBox spacing="10">
+            <Button text="Actualizar reporte" onAction="#actualizarReporte"/>
+            <Button text="Volver" onAction="#volver"/>
+        </HBox>
+
+    </VBox>
+</AnchorPane>

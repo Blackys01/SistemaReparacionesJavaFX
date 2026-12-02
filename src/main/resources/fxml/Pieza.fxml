@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="550.0" prefWidth="750.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sistema.reparaciones.controller.PiezaController">
+    <children>
+        <VBox spacing="15.0" layoutX="20.0" layoutY="15.0" prefWidth="710.0">
+            <Label text="Gestión de Piezas" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+            <GridPane hgap="10.0" vgap="10.0">
+                <Label text="Nombre:" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtNombre" prefWidth="300.0" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Descripción:" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtDescripcion" prefWidth="450.0" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            </GridPane>
+            <HBox spacing="10.0">
+                <Button onAction="#guardarPieza" text="Guardar"/>
+                <Button onAction="#actualizarPieza" text="Actualizar"/>
+                <Button onAction="#eliminarPieza" text="Eliminar"/>
+                <Button onAction="#limpiar" text="Limpiar"/>
+            </HBox>
+            <TableView fx:id="tablaPiezas" prefHeight="300.0">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="70.0"/>
+                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="250.0"/>
+                    <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="380.0"/>
+                </columns>
+            </TableView>
+            <HBox alignment="CENTER_RIGHT">
+                <Button fx:id="btnVolver" onAction="#volver" text="Volver"/>
+            </HBox>
+        </VBox>
+    </children>
+</AnchorPane>

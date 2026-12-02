@@ -17,7 +17,7 @@
             </GridPane>
             <HBox spacing="10.0">
                 <Button fx:id="btnGuardar" onAction="#guardarCliente" text="Guardar"/>
-                <Button fx:id="bntActualizar" onAction="#actualizarCliente" text="Actualizar"/>
+                <Button fx:id="btnActualizar" onAction="#actualizarCliente" text="Actualizar"/>
                 <Button fx:id="btnEliminar" onAction="#eliminarCliente" text="Eliminar"/>
             </HBox>
             <TableView fx:id="tablaCliente" onMouseClicked="#seleccionarCliente" prefHeight="300.0">

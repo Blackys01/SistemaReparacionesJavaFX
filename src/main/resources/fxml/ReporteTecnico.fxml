@@ -15,12 +15,11 @@
 
         <TableView fx:id="tablaReporte" VBox.vgrow="ALWAYS">
             <columns>
-                <TableColumn fx:id="colTecnico" text="ID Técnico" prefWidth="90"/>
+                <TableColumn fx:id="colTecnico" text="Técnico" prefWidth="200"/>
                 <TableColumn fx:id="colTotal" text="Total" prefWidth="80"/>
                 <TableColumn fx:id="colPendientes" text="Pendientes" prefWidth="100"/>
                 <TableColumn fx:id="colEnProceso" text="En proceso" prefWidth="100"/>
                 <TableColumn fx:id="colTerminadas" text="Terminadas" prefWidth="100"/>
-                <TableColumn fx:id="colCanceladas" text="Canceladas" prefWidth="100"/>
             </columns>
         </TableView>
 

@@ -15,6 +15,8 @@ public class PrincipalController {
     @FXML private Button btnReportes;
     @FXML private Button btnReporteTecnico;
     @FXML private Button btnHistorial;
+    @FXML private Button btnPiezas;
+    @FXML private Button btnReportePiezas;
     private Conexion conexion;
     public void setConexion(Conexion conexion) {
         this.conexion = conexion;
@@ -141,6 +143,43 @@ public class PrincipalController {
             Stage stage = new Stage();
             stage.setScene(new Scene(root));
             stage.setTitle("Historial de reparaciones y costos");
+            stage.show();
+            ventanaPrincipal.hide();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void abrirPiezas() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/Pieza.fxml"));
+            Parent root = loader.load();
+            PiezaController controller = loader.getController();
+            controller.configurarConexion(conexion);
+            Stage ventanaPrincipal = (Stage) btnPiezas.getScene().getWindow();
+            controller.configurarVentanaPrincipal(ventanaPrincipal);
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Piezas");
+            stage.show();
+            ventanaPrincipal.hide();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    @FXML
+    private void abrirReportePiezas() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/ReportePiezas.fxml"));
+            Parent root = loader.load();
+            ReportePiezasController controller = loader.getController();
+            controller.configurarConexion(conexion);
+            Stage ventanaPrincipal = (Stage) btnReportePiezas.getScene().getWindow();
+            controller.configurarVentanaPrincipal(ventanaPrincipal);
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Reporte de piezas utilizadas");
             stage.show();
             ventanaPrincipal.hide();
         } catch (IOException e) {

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="560.0" prefWidth="800.0" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sistema.reparaciones.controller.DetalleReparacionController">
+    <children>
+        <VBox spacing="12.0" layoutX="20.0" layoutY="15.0" prefWidth="760.0">
+            <Label fx:id="lblTitulo" text="Piezas usadas" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <GridPane hgap="10.0" vgap="10.0">
+                <Label text="Pieza:" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="cbPieza" prefWidth="260.0" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Cantidad:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtCantidad" prefWidth="120.0" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+                <Label text="Precio unitario:" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtPrecio" prefWidth="260.0" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Motivo del cambio:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtMotivo" prefWidth="220.0" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+            </GridPane>
+            <HBox spacing="10.0">
+                <Button onAction="#agregarPieza" text="Agregar pieza"/>
+                <Button onAction="#quitarPieza" text="Quitar pieza seleccionada"/>
+            </HBox>
+            <TableView fx:id="tablaDetalle" prefHeight="260.0">
+                <columns>
+                    <TableColumn fx:id="colPieza" text="Pieza" prefWidth="200.0"/>
+                    <TableColumn fx:id="colCantidad" text="Cantidad" prefWidth="80.0"/>
+                    <TableColumn fx:id="colPrecio" text="Precio unit." prefWidth="100.0"/>
+                    <TableColumn fx:id="colSubtotal" text="Subtotal" prefWidth="100.0"/>
+                    <TableColumn fx:id="colMotivo" text="Motivo" prefWidth="260.0"/>
+                </columns>
+            </TableView>
+            <Label fx:id="lblResumen" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+            <HBox alignment="CENTER_RIGHT">
+                <Button fx:id="btnCerrar" onAction="#cerrar" text="Cerrar"/>
+            </HBox>
+        </VBox>
+    </children>
+</AnchorPane>

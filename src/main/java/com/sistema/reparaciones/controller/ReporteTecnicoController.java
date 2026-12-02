@@ -24,8 +24,6 @@ public class ReporteTecnicoController {
     private TableColumn<String[], String> colEnProceso;
     @FXML
     private TableColumn<String[], String> colTerminadas;
-    @FXML
-    private TableColumn<String[], String> colCanceladas;
 
     private Conexion conexion;
     private ReparacionesDAO reparacionesDAO;
@@ -46,7 +44,6 @@ public class ReporteTecnicoController {
         colPendientes.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue()[2]));
         colEnProceso.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue()[3]));
         colTerminadas.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue()[4]));
-        colCanceladas.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(data.getValue()[5]));
     }
     @FXML
     public void actualizarReporte() {
