@@ -43,10 +43,10 @@ public class ReporteEstadoController {
                 reparacionesDAO.obtenerReparacionesPorEstado();
         tablaReporte.getItems().clear();
         tablaReporte.getItems().addAll(resultados);
-    }
-    @FXML
+    }@FXML
     public void volver() {
-        tablaReporte.getScene().getWindow().hide();
+        Stage actual = (Stage) tablaReporte.getScene().getWindow();
+        actual.close();
         if (ventanaPrincipal != null) {
             ventanaPrincipal.show();
         }

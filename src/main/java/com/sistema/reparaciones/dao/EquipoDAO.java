@@ -59,7 +59,7 @@ public class EquipoDAO {
             } catch (SQLException ex) {
                 ex.printStackTrace();
             }
-            throw DAOException.de(e);
+            e.printStackTrace();
 
         } finally {
             try {
@@ -98,7 +98,7 @@ public class EquipoDAO {
             } catch (SQLException ex) {
                 ex.printStackTrace();
             }
-            throw DAOException.de(e);
+            e.printStackTrace();
         } finally {
             try {
                 if (conn != null) {
@@ -130,7 +130,7 @@ public class EquipoDAO {
             } catch (SQLException ex) {
                 ex.printStackTrace();
             }
-            throw DAOException.de(e);
+            e.printStackTrace();
         } finally {
             try {
                 if (conn != null) {

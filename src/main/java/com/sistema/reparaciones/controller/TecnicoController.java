@@ -1,5 +1,4 @@
 package com.sistema.reparaciones.controller;
-import com.sistema.reparaciones.dao.DAOException;
 import com.sistema.reparaciones.dao.TecnicoDAO;
 import com.sistema.reparaciones.database.Conexion;
 import com.sistema.reparaciones.model.Tecnico;
@@ -85,12 +84,7 @@ public class TecnicoController {
             mostrarAlerta(AlertType.WARNING, "Campos incompletos", "Completa el nombre y la especialidad del técnico.");
             return;
         }
-        try {
-            tecnicoDAO.insertarTecnico(nombre, especialidad, telefono.isEmpty() ? null : telefono);
-        } catch (DAOException ex) {
-            mostrarAlerta(AlertType.ERROR, "Error", ex.getMessage());
-            return;
-        }
+        tecnicoDAO.insertarTecnico(nombre, especialidad, telefono.isEmpty() ? null : telefono);
         cargarTecnicos();
         limpiarFormulario();
         mostrarAlerta(AlertType.INFORMATION, "Registro exitoso", "El técnico se guardó correctamente.");
@@ -108,12 +102,7 @@ public class TecnicoController {
             mostrarAlerta(AlertType.WARNING, "Campos incompletos", "Completa el nombre y la especialidad del técnico.");
             return;
         }
-        try {
-            tecnicoDAO.actualizarTecnico(tecnicoSeleccionado.getTecnicoId(), nombre, especialidad, telefono.isEmpty() ? null : telefono);
-        } catch (DAOException ex) {
-            mostrarAlerta(AlertType.ERROR, "Error", ex.getMessage());
-            return;
-        }
+        tecnicoDAO.actualizarTecnico(tecnicoSeleccionado.getTecnicoId(), nombre, especialidad, telefono.isEmpty() ? null : telefono);
         cargarTecnicos();
         limpiarFormulario();
         mostrarAlerta(AlertType.INFORMATION, "Actualización exitosa", "El técnico se actualizó correctamente.");
@@ -129,12 +118,7 @@ public class TecnicoController {
         confirmacion.setHeaderText(null);
         confirmacion.setContentText("¿Seguro que deseas eliminar el técnico seleccionado?");
         if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
-            try {
-                tecnicoDAO.eliminarTecnico(tecnicoSeleccionado.getTecnicoId());
-            } catch (DAOException ex) {
-                mostrarAlerta(AlertType.ERROR, "Error", ex.getMessage());
-                return;
-            }
+            tecnicoDAO.eliminarTecnico(tecnicoSeleccionado.getTecnicoId());
             cargarTecnicos();
             limpiarFormulario();
             mostrarAlerta(AlertType.INFORMATION, "Eliminación exitosa", "El técnico se eliminó correctamente.");

@@ -102,6 +102,8 @@ public class PrincipalController {
             ReporteEstadoController controller = loader.getController();
             controller.configurarConexion(conexion);
             Stage ventanaPrincipal = (Stage) btnReportes.getScene().getWindow();
+            // Pasar la referencia de la ventana principal
+            controller.configurarVentanaPrincipal(ventanaPrincipal);
             Stage stage = new Stage();
             stage.setScene(new Scene(root));
             stage.setTitle("Reporte de reparaciones por estado");

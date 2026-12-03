@@ -1,27 +1,30 @@
+
 package com.sistema.reparaciones.controller;
 import com.sistema.reparaciones.database.Conexion;
-import com.sistema.reparaciones.dao.DAOException;
 import com.sistema.reparaciones.dao.ReparacionesDAO;
 import com.sistema.reparaciones.dao.EquipoDAO;
 import com.sistema.reparaciones.dao.TecnicoDAO;
 import com.sistema.reparaciones.model.Reparaciones;
 import com.sistema.reparaciones.model.Equipo;
 import com.sistema.reparaciones.model.Tecnico;
+
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.*;
-import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.control.cell.ComboBoxListCell;
-import javafx.stage.Stage;
-import javafx.stage.Modality;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.control.cell.ComboBoxListCell;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import javafx.beans.property.SimpleStringProperty;
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Optional;
+
 public class ReparacionesController {
     @FXML private ComboBox<Equipo> cbEquipo;
     @FXML private ComboBox<Tecnico> cbTecnico;
@@ -54,34 +57,65 @@ public class ReparacionesController {
     private int reparacionSeleccionada = -1;
     @FXML
     public void initialize() {
-        cbEstado.setItems(FXCollections.observableArrayList("Pendiente", "En proceso", "Terminada"));
+        cbEstado.setItems(FXCollections.observableArrayList(
+                "Pendiente",
+                "En proceso",
+                "Finalizada",
+                "Cancelada"
+        ));
         configurarTabla();
         configurarComboEquipo();
         configurarComboTecnico();
-        tablaReparaciones.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionada) -> {
-            if (seleccionada != null) {
-                cargarDatos(seleccionada);
-            }
-        });
+        tablaReparaciones.getSelectionModel()
+                .selectedItemProperty()
+                .addListener((obs, anterior, seleccionada) -> {
+                    if (seleccionada != null) {
+                        cargarDatos(seleccionada);
+                    }
+                });
     }
     private void configurarTabla() {
-        colReparacionId.setCellValueFactory(new PropertyValueFactory<>("reparacionId"));
-        colFechaIngreso.setCellValueFactory(new PropertyValueFactory<>("fechaIngreso"));
-        colFechaInicio.setCellValueFactory(new PropertyValueFactory<>("fechaInicio"));
-        colFechaFinalizacion.setCellValueFactory(new PropertyValueFactory<>("fechaFinalizacion"));
-        colTiempoEstimado.setCellValueFactory(new PropertyValueFactory<>("tiempoEstimado"));
-        colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
-        colTipoReparacion.setCellValueFactory(new PropertyValueFactory<>("tipoReparacion"));
-        colCostoTotal.setCellValueFactory(new PropertyValueFactory<>("costoTotal"));
+        colReparacionId.setCellValueFactory(
+                new PropertyValueFactory<>("reparacionId"));
+        colFechaIngreso.setCellValueFactory(
+                new PropertyValueFactory<>("fechaIngreso"));
+        colFechaInicio.setCellValueFactory(
+                new PropertyValueFactory<>("fechaInicio"));
+        colFechaFinalizacion.setCellValueFactory(
+                new PropertyValueFactory<>("fechaFinalizacion"));
+        colTiempoEstimado.setCellValueFactory(
+                new PropertyValueFactory<>("tiempoEstimado"));
+        colEstado.setCellValueFactory(
+                new PropertyValueFactory<>("estado"));
+        colTipoReparacion.setCellValueFactory(
+                new PropertyValueFactory<>("tipoReparacion"));
+        colCostoTotal.setCellValueFactory(
+                new PropertyValueFactory<>("costoTotal"));
         colEquipo.setCellValueFactory(datos -> {
             int id = datos.getValue().getEquipoId();
-            Equipo equipo = cbEquipo.getItems().stream().filter(e -> e.getEquipoId() == id).findFirst().orElse(null);
-            return new SimpleStringProperty(equipo == null ? String.valueOf(id) : equipo.getMarca() + " " + equipo.getModelo());
+            Equipo equipo = cbEquipo.getItems()
+                    .stream()
+                    .filter(e -> e.getEquipoId() == id)
+                    .findFirst()
+                    .orElse(null);
+            return new SimpleStringProperty(
+                    equipo == null
+                            ? String.valueOf(id)
+                            : equipo.getMarca() + " " + equipo.getModelo()
+            );
         });
         colTecnico.setCellValueFactory(datos -> {
             int id = datos.getValue().getTecnicoId();
-            Tecnico tecnico = cbTecnico.getItems().stream().filter(t -> t.getTecnicoId() == id).findFirst().orElse(null);
-            return new SimpleStringProperty(tecnico == null ? String.valueOf(id) : tecnico.getNombre());
+            Tecnico tecnico = cbTecnico.getItems()
+                    .stream()
+                    .filter(t -> t.getTecnicoId() == id)
+                    .findFirst()
+                    .orElse(null);
+            return new SimpleStringProperty(
+                    tecnico == null
+                            ? String.valueOf(id)
+                            : tecnico.getNombre()
+            );
         });
     }
     private void configurarComboEquipo() {
@@ -89,13 +123,21 @@ public class ReparacionesController {
             @Override
             public void updateItem(Equipo equipo, boolean vacio) {
                 super.updateItem(equipo, vacio);
-                setText(vacio || equipo == null ? "" : equipo.getMarca() + " " + equipo.getModelo() + " (" + equipo.getTipoEquipo() + ")");
+                setText(vacio || equipo == null
+                        ? ""
+                        : equipo.getMarca() + " "
+                        + equipo.getModelo() + " ("
+                        + equipo.getTipoEquipo() + ")");
             }
         });
         cbEquipo.setConverter(new StringConverter<Equipo>() {
             @Override
             public String toString(Equipo equipo) {
-                return equipo == null ? "" : equipo.getMarca() + " " + equipo.getModelo() + " (" + equipo.getTipoEquipo() + ")";
+                return equipo == null
+                        ? ""
+                        : equipo.getMarca() + " "
+                        + equipo.getModelo() + " ("
+                        + equipo.getTipoEquipo() + ")";
             }
             @Override
             public Equipo fromString(String texto) {
@@ -114,7 +156,9 @@ public class ReparacionesController {
         cbTecnico.setConverter(new StringConverter<Tecnico>() {
             @Override
             public String toString(Tecnico tecnico) {
-                return tecnico == null ? "" : tecnico.getNombre();
+                return tecnico == null
+                        ? ""
+                        : tecnico.getNombre();
             }
             @Override
             public Tecnico fromString(String texto) {
@@ -132,18 +176,32 @@ public class ReparacionesController {
         cargarReparaciones();
     }
     private void cargarEquipos() {
-        cbEquipo.setItems(FXCollections.observableArrayList(equipoDAO.obtenerEquipos()));
+        cbEquipo.setItems(
+                FXCollections.observableArrayList(
+                        equipoDAO.obtenerEquipos()
+                )
+        );
     }
     private void cargarTecnicos() {
-        cbTecnico.setItems(FXCollections.observableArrayList(tecnicoDAO.obtenerTecnicos()));
+        cbTecnico.setItems(
+                FXCollections.observableArrayList(
+                        tecnicoDAO.obtenerTecnicos()
+                )
+        );
     }
     private void cargarReparaciones() {
-        tablaReparaciones.setItems(FXCollections.observableArrayList(reparacionesDAO.obtenerReparaciones()));
+        tablaReparaciones.setItems(
+                FXCollections.observableArrayList(
+                        reparacionesDAO.obtenerReparaciones()
+                )
+        );
     }
     private void cargarDatos(Reparaciones reparacion) {
         reparacionSeleccionada = reparacion.getReparacionId();
-        cbEquipo.getItems().stream().filter(e -> e.getEquipoId() == reparacion.getEquipoId()).findFirst().ifPresent(cbEquipo::setValue);
-        cbTecnico.getItems().stream().filter(t -> t.getTecnicoId() == reparacion.getTecnicoId()).findFirst().ifPresent(cbTecnico::setValue);
+        cbEquipo.getItems().stream().filter(e -> e.getEquipoId() == reparacion.getEquipoId())
+                .findFirst().ifPresent(cbEquipo::setValue);
+        cbTecnico.getItems().stream()
+                .filter(t -> t.getTecnicoId() == reparacion.getTecnicoId()).findFirst().ifPresent(cbTecnico::setValue);
         dpFechaIngreso.setValue(reparacion.getFechaIngreso());
         dpFechaInicio.setValue(reparacion.getFechaInicio());
         dpFechaFinalizacion.setValue(reparacion.getFechaFinalizacion());
@@ -152,14 +210,16 @@ public class ReparacionesController {
         txtTipoReparacion.setText(reparacion.getTipoReparacion());
         txtProblemaReportado.setText(reparacion.getProblemaReportado());
         txtEstadoFisicoIngreso.setText(reparacion.getEstadoFisicoIngreso());
-        txtCostoManoObra.setText(reparacion.getCostoManoObra() == null ? "" : reparacion.getCostoManoObra().toString());
+        txtCostoManoObra.setText(reparacion.getCostoManoObra() == null ? ""
+                        : reparacion.getCostoManoObra().toString());
         txtCostoTotal.setText(reparacion.getCostoTotal() == null ? "" : reparacion.getCostoTotal().toString());
     }
     @FXML
     private void guardarReparacion() {
-        if (!validarCampos()) return;
-        try {
-            reparacionesDAO.insertarReparacion(
+        if (!validarCampos()) {
+            return;
+        }
+        reparacionesDAO.insertarReparacion(
                 cbEquipo.getValue().getEquipoId(),
                 cbTecnico.getValue().getTecnicoId(),
                 dpFechaIngreso.getValue(),
@@ -171,25 +231,28 @@ public class ReparacionesController {
                 txtProblemaReportado.getText().trim(),
                 txtEstadoFisicoIngreso.getText().trim(),
                 new BigDecimal(txtCostoManoObra.getText().trim()),
-                new BigDecimal(txtCostoManoObra.getText().trim())
+                new BigDecimal(txtCostoTotal.getText().trim())
         );
-        } catch (DAOException ex) {
-            mostrarMensaje("Error", ex.getMessage());
-            return;
-        }
-        mostrarMensaje("Registro", "Reparación guardada correctamente.");
+        mostrarMensaje(
+                "Registro",
+                "Reparación guardada correctamente."
+        );
         cargarReparaciones();
         limpiarCampos();
     }
     @FXML
     private void actualizarReparacion() {
         if (reparacionSeleccionada == -1) {
-            mostrarMensaje("Aviso", "Selecciona una reparación de la tabla.");
+            mostrarMensaje(
+                    "Aviso",
+                    "Selecciona una reparación de la tabla."
+            );
             return;
         }
-        if (!validarCampos()) return;
-        try {
-            reparacionesDAO.actualizarReparacion(
+        if (!validarCampos()) {
+            return;
+        }
+        reparacionesDAO.actualizarReparacion(
                 reparacionSeleccionada,
                 cbEquipo.getValue().getEquipoId(),
                 cbTecnico.getValue().getTecnicoId(),
@@ -202,53 +265,162 @@ public class ReparacionesController {
                 txtProblemaReportado.getText().trim(),
                 txtEstadoFisicoIngreso.getText().trim(),
                 new BigDecimal(txtCostoManoObra.getText().trim()),
-                new BigDecimal(txtCostoManoObra.getText().trim())
+                new BigDecimal(txtCostoTotal.getText().trim())
         );
-        } catch (DAOException ex) {
-            mostrarMensaje("Error", ex.getMessage());
-            return;
-        }
-        mostrarMensaje("Actualización", "Reparación actualizada correctamente.");
+        mostrarMensaje(
+                "Actualización",
+                "Reparación actualizada correctamente."
+        );
         cargarReparaciones();
         limpiarCampos();
     }
     @FXML
     private void eliminarReparacion() {
         if (reparacionSeleccionada == -1) {
-            mostrarMensaje("Aviso", "Selecciona una reparación de la tabla.");
+            mostrarMensaje(
+                    "Aviso",
+                    "Selecciona una reparación de la tabla."
+            );
             return;
         }
         Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
         alerta.setTitle("Confirmar eliminación");
         alerta.setHeaderText(null);
-        alerta.setContentText("¿Deseas eliminar esta reparación?");
+        alerta.setContentText(
+                "¿Deseas eliminar esta reparación?"
+        );
         Optional<ButtonType> resultado = alerta.showAndWait();
-        if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
-            try {
-                reparacionesDAO.eliminarReparacion(reparacionSeleccionada);
-            } catch (DAOException ex) {
-                mostrarMensaje("Error", ex.getMessage());
-                return;
-            }
+        if (resultado.isPresent()
+                && resultado.get() == ButtonType.OK) {
+            reparacionesDAO.eliminarReparacion(
+                    reparacionSeleccionada
+            );
             cargarReparaciones();
             limpiarCampos();
-            mostrarMensaje("Eliminación", "Reparación eliminada correctamente.");
+            mostrarMensaje(
+                    "Eliminación",
+                    "Reparación eliminada correctamente."
+            );
         }
     }
+    @FXML
+    private void iniciarReparacion() {
+        Reparaciones seleccionada =
+                tablaReparaciones.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {mostrarMensaje(
+                    "Aviso",
+                    "Selecciona una reparación de la tabla."
+            );
+            return;
+        }
+        if (!"Pendiente".equals(seleccionada.getEstado())) {
+            mostrarMensaje(
+                    "Aviso",
+                    "Solo se pueden iniciar reparaciones pendientes."
+            );
+            return;
+        }
+        reparacionesDAO.actualizarReparacion(
+                seleccionada.getReparacionId(),
+                seleccionada.getEquipoId(),
+                seleccionada.getTecnicoId(),
+                seleccionada.getFechaIngreso(),
+                LocalDate.now(),
+                seleccionada.getFechaFinalizacion(),
+                seleccionada.getTiempoEstimado(),
+                "En proceso",
+                seleccionada.getTipoReparacion(),
+                seleccionada.getProblemaReportado(),
+                seleccionada.getEstadoFisicoIngreso(),
+                seleccionada.getCostoManoObra(),
+                seleccionada.getCostoTotal()
+        );
+        mostrarMensaje(
+                "Reparación iniciada",
+                "La reparación se inició correctamente."
+        );
+        cargarReparaciones();
+        limpiarCampos();
+    }
+    @FXML
+    private void finalizarReparacion() {
+        Reparaciones seleccionada =
+                tablaReparaciones.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            mostrarMensaje(
+                    "Aviso",
+                    "Selecciona una reparación de la tabla."
+            );
+            return;
+        }
+        if (!"En proceso".equals(seleccionada.getEstado())) {
+            mostrarMensaje(
+                    "Aviso",
+                    "Solo se pueden finalizar reparaciones en proceso."
+            );
+
+            return;
+        }
+        reparacionesDAO.actualizarReparacion(
+                seleccionada.getReparacionId(),
+                seleccionada.getEquipoId(),
+                seleccionada.getTecnicoId(),
+                seleccionada.getFechaIngreso(),
+                seleccionada.getFechaInicio(),
+                LocalDate.now(),
+                seleccionada.getTiempoEstimado(),
+                "Finalizada",
+                seleccionada.getTipoReparacion(),
+                seleccionada.getProblemaReportado(),
+                seleccionada.getEstadoFisicoIngreso(),
+                seleccionada.getCostoManoObra(),
+                seleccionada.getCostoTotal()
+        );
+        mostrarMensaje(
+                "Reparación finalizada",
+                "La reparación se finalizó correctamente."
+        );
+        cargarReparaciones();
+        limpiarCampos();
+    }
     private boolean validarCampos() {
-        if (cbEquipo.getValue() == null || cbTecnico.getValue() == null || dpFechaIngreso.getValue() == null || txtTiempoEstimado.getText().isBlank() || cbEstado.getValue() == null || txtTipoReparacion.getText().isBlank() || txtProblemaReportado.getText().isBlank() || txtEstadoFisicoIngreso.getText().isBlank() || txtCostoManoObra.getText().isBlank()) {
-            mostrarMensaje("Validación", "Completa los campos obligatorios.");
+        if (cbEquipo.getValue() == null
+                || cbTecnico.getValue() == null
+                || dpFechaIngreso.getValue() == null
+                || txtTiempoEstimado.getText().isBlank()
+                || cbEstado.getValue() == null
+                || txtTipoReparacion.getText().isBlank()
+                || txtProblemaReportado.getText().isBlank()
+                || txtEstadoFisicoIngreso.getText().isBlank()
+                || txtCostoManoObra.getText().isBlank()
+                || txtCostoTotal.getText().isBlank()) {
+            mostrarMensaje(
+                    "Validación",
+                    "Completa los campos obligatorios."
+            );
             return false;
         }
         try {
-            int tiempo = Integer.parseInt(txtTiempoEstimado.getText().trim());
-            BigDecimal manoObra = new BigDecimal(txtCostoManoObra.getText().trim());
-            if (tiempo <= 0 || manoObra.compareTo(BigDecimal.ZERO) < 0) {
-                mostrarMensaje("Validación", "El tiempo estimado debe ser mayor a 0 y la mano de obra no puede ser negativa.");
+            int tiempo = Integer.parseInt(
+                    txtTiempoEstimado.getText().trim());
+            BigDecimal manoObra = new BigDecimal(
+                    txtCostoManoObra.getText().trim());
+            BigDecimal total = new BigDecimal(
+                    txtCostoTotal.getText().trim());
+            if (tiempo < 0
+                    || manoObra.compareTo(BigDecimal.ZERO) < 0
+                    || total.compareTo(BigDecimal.ZERO) < 0) {
+                mostrarMensaje(
+                        "Validación",
+                        "El tiempo y los costos no pueden ser negativos."
+                );
                 return false;
             }
         } catch (NumberFormatException e) {
-            mostrarMensaje("Validación", "El tiempo debe ser entero y la mano de obra un número válido.");
+            mostrarMensaje(
+                    "Validación",
+                    "El tiempo debe ser entero y los costos deben ser números válidos."
+            );
             return false;
         }
         return true;
@@ -270,79 +442,54 @@ public class ReparacionesController {
         txtCostoManoObra.clear();
         txtCostoTotal.clear();
     }
-    // PROCESO DE NEGOCIO 2: Pendiente -> En proceso
-    @FXML
-    private void iniciarReparacion() {
-        if (reparacionSeleccionada == -1) {
-            mostrarMensaje("Aviso", "Selecciona una reparación de la tabla.");
-            return;
-        }
-        try {
-            reparacionesDAO.iniciarReparacion(reparacionSeleccionada);
-        } catch (DAOException ex) {
-            mostrarMensaje("No se pudo iniciar", ex.getMessage());
-            return;
-        }
-        mostrarMensaje("Reparación iniciada", "La reparación pasó a 'En proceso' con fecha de inicio de hoy.");
-        cargarReparaciones();
-        limpiarCampos();
-    }
-
-    // PROCESO DE NEGOCIO 3: En proceso -> Terminada (recalcula el costo total)
-    @FXML
-    private void finalizarReparacion() {
-        if (reparacionSeleccionada == -1) {
-            mostrarMensaje("Aviso", "Selecciona una reparación de la tabla.");
-            return;
-        }
-        try {
-            reparacionesDAO.finalizarReparacion(reparacionSeleccionada);
-        } catch (DAOException ex) {
-            mostrarMensaje("No se pudo finalizar", ex.getMessage());
-            return;
-        }
-        mostrarMensaje("Reparación finalizada", "La reparación quedó 'Terminada' y se recalculó el costo total.");
-        cargarReparaciones();
-        limpiarCampos();
-    }
-
-    // Abre la ventana de piezas usadas de la reparacion seleccionada (PROCESO DE NEGOCIO 1)
-    @FXML
-    private void abrirPiezasUsadas() {
-        if (reparacionSeleccionada == -1) {
-            mostrarMensaje("Aviso", "Selecciona una reparación de la tabla.");
-            return;
-        }
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/DetalleReparacion.fxml"));
-            Parent root = loader.load();
-            DetalleReparacionController controller = loader.getController();
-            Stage stage = new Stage();
-            stage.initOwner(tablaReparaciones.getScene().getWindow());
-            stage.initModality(Modality.WINDOW_MODAL);
-            stage.setScene(new Scene(root));
-            stage.setTitle("Piezas usadas en la reparación #" + reparacionSeleccionada);
-            controller.configurar(conexion, reparacionSeleccionada);
-            stage.showAndWait();
-        } catch (java.io.IOException e) {
-            e.printStackTrace();
-            mostrarMensaje("Error", "No se pudo abrir la ventana de piezas.");
-            return;
-        }
-        // al volver, refrescar para ver el costo total recalculado
-        cargarReparaciones();
-        limpiarCampos();
-    }
-
     public void configurarVentanaPrincipal(Stage ventanaPrincipal) {
         this.ventanaPrincipal = ventanaPrincipal;
     }
     @FXML
     private void volver() {
-        Stage actual = (Stage) tablaReparaciones.getScene().getWindow();
+        Stage actual = (Stage) tablaReparaciones
+                .getScene()
+                .getWindow();
         actual.close();
         if (ventanaPrincipal != null) {
             ventanaPrincipal.show();
+        }
+    }
+    @FXML
+    private void abrirPiezasUsadas() {
+        if (reparacionSeleccionada == -1) {
+            mostrarMensaje(
+                    "Aviso",
+                    "Selecciona una reparación de la tabla."
+            );
+            return;
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/fxml/DetalleReparacion.fxml"
+                    )
+            );
+            Parent root = loader.load();
+            DetalleReparacionController controller =
+                    loader.getController();
+            controller.configurar(
+                    conexion,
+                    reparacionSeleccionada
+            );
+            Stage ventana = new Stage();
+            ventana.setTitle("Piezas usadas");
+            ventana.setScene(new Scene(root));
+            ventana.initModality(Modality.APPLICATION_MODAL);
+            ventana.showAndWait();
+            cargarReparaciones();
+        } catch (IOException e) {
+            mostrarMensaje(
+                    "Error",
+                    "No se pudo abrir el módulo de piezas usadas: "
+                            + e.getMessage()
+            );
+            e.printStackTrace();
         }
     }
     private void mostrarMensaje(String titulo, String mensaje) {

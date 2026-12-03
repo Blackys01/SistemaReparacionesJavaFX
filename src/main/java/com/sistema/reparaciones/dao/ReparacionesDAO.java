@@ -18,7 +18,7 @@ public class ReparacionesDAO {
 
     public ArrayList<Reparaciones> obtenerReparaciones() {
         ArrayList<Reparaciones> reparaciones = new ArrayList<>();
-        String sql = "SELECT * FROM reparacion ORDER BY reparacion_id";
+        String sql = "SELECT * FROM reparacion";
         try (Connection conn = conexion.Conectar();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
@@ -83,7 +83,7 @@ public class ReparacionesDAO {
             } catch (SQLException ex) {
                 ex.printStackTrace();
             }
-            throw DAOException.de(e);
+            e.printStackTrace();
         } finally {
             try {
                 if (conn != null) {
@@ -122,8 +122,6 @@ public class ReparacionesDAO {
                 ps.setInt(13, reparacionId);
                 ps.executeUpdate();
             }
-            // el costo_total siempre es mano de obra + piezas usadas (misma transaccion)
-            recalcularTotal(conn, reparacionId);
             conn.commit();
             System.out.println("Transacción de actualización confirmada.");
         } catch (SQLException e) {
@@ -136,7 +134,7 @@ public class ReparacionesDAO {
                 ex.printStackTrace();
             }
 
-            throw DAOException.de(e);
+            e.printStackTrace();
 
         } finally {
             try {
@@ -155,12 +153,6 @@ public class ReparacionesDAO {
         try {
             conn = conexion.Conectar();
             conn.setAutoCommit(false);
-            // primero sus piezas usadas y despues la reparacion: ambas o ninguna (misma transaccion)
-            try (PreparedStatement psDetalle = conn.prepareStatement(
-                    "DELETE FROM detalle_reparacion WHERE reparacion_id = ?")) {
-                psDetalle.setInt(1, reparacionId);
-                psDetalle.executeUpdate();
-            }
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setInt(1, reparacionId);
                 ps.executeUpdate();
@@ -176,7 +168,7 @@ public class ReparacionesDAO {
             } catch (SQLException ex) {
                 ex.printStackTrace();
             }
-            throw DAOException.de(e);
+            e.printStackTrace();
         } finally {
             try {
                 if (conn != null) {
@@ -209,24 +201,26 @@ public class ReparacionesDAO {
     }
     public ArrayList<String[]> obtenerReparacionesPorTecnico() {
         ArrayList<String[]> resultados = new ArrayList<>();
-        String sql = "SELECT t.nombre AS tecnico, " +
+        String sql = "SELECT tecnico_id, " +
                 "COUNT(*) AS total, " +
-                "COUNT(*) FILTER (WHERE r.estado = 'Pendiente') AS pendientes, " +
-                "COUNT(*) FILTER (WHERE r.estado = 'En proceso') AS en_proceso, " +
-                "COUNT(*) FILTER (WHERE r.estado = 'Terminada') AS terminadas " +
-                "FROM reparacion r INNER JOIN tecnico t ON r.tecnico_id = t.tecnico_id " +
-                "GROUP BY t.tecnico_id, t.nombre " +
-                "ORDER BY t.nombre";
+                "COUNT(*) FILTER (WHERE estado = 'Pendiente') AS pendientes, " +
+                "COUNT(*) FILTER (WHERE estado = 'En proceso') AS en_proceso, " +
+                "COUNT(*) FILTER (WHERE estado = 'Terminada') AS terminadas, " +
+                "COUNT(*) FILTER (WHERE estado = 'Cancelada') AS canceladas " +
+                "FROM reparacion " +
+                "GROUP BY tecnico_id " +
+                "ORDER BY tecnico_id";
         try (Connection conn = conexion.Conectar();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 resultados.add(new String[]{
-                        rs.getString("tecnico"),
+                        String.valueOf(rs.getInt("tecnico_id")),
                         String.valueOf(rs.getInt("total")),
                         String.valueOf(rs.getInt("pendientes")),
                         String.valueOf(rs.getInt("en_proceso")),
-                        String.valueOf(rs.getInt("terminadas"))
+                        String.valueOf(rs.getInt("terminadas")),
+                        String.valueOf(rs.getInt("canceladas"))
                 });
             }
         } catch (SQLException e) {
@@ -278,77 +272,11 @@ public class ReparacionesDAO {
         }
         return resultados;
     }
-
-    /**
-     * PROCESO DE NEGOCIO 2: iniciar una reparacion.
-     * Transaccion: bloquea la fila, valida que este Pendiente y la pasa a "En proceso"
-     * registrando la fecha de inicio (hoy).
-     */
-    public void iniciarReparacion(int reparacionId) {
-        Connection conn = null;
-        try {
-            conn = conexion.Conectar();
-            conn.setAutoCommit(false);
-            String estado = estadoBloqueado(conn, reparacionId);
-            if (!"Pendiente".equals(estado)) {
-                throw new DAOException("Solo se puede iniciar una reparación Pendiente (estado actual: " + estado + ").");
-            }
-            try (PreparedStatement ps = conn.prepareStatement(
-                    "UPDATE reparacion SET estado = 'En proceso', fecha_inicio = CURRENT_DATE WHERE reparacion_id = ?")) {
-                ps.setInt(1, reparacionId);
-                ps.executeUpdate();
-            }
-            conn.commit();
-        } catch (SQLException e) {
-            rollbackSilencioso(conn);
-            throw DAOException.de(e);
-        } catch (DAOException e) {
-            rollbackSilencioso(conn);
-            throw e;
-        } finally {
-            cerrarSilencioso(conn);
-        }
-    }
-
-    /**
-     * PROCESO DE NEGOCIO 3: finalizar una reparacion.
-     * Transaccion: valida que este "En proceso", la pasa a "Terminada", registra la fecha de
-     * finalizacion (hoy) y recalcula el costo_total (mano de obra + piezas usadas).
-     */
-    public void finalizarReparacion(int reparacionId) {
-        Connection conn = null;
-        try {
-            conn = conexion.Conectar();
-            conn.setAutoCommit(false);
-            String estado = estadoBloqueado(conn, reparacionId);
-            if (!"En proceso".equals(estado)) {
-                throw new DAOException("Solo se puede finalizar una reparación En proceso (estado actual: " + estado + ").");
-            }
-            try (PreparedStatement ps = conn.prepareStatement(
-                    "UPDATE reparacion SET estado = 'Terminada', fecha_inicio = COALESCE(fecha_inicio, CURRENT_DATE), " +
-                            "fecha_finalizacion = CURRENT_DATE WHERE reparacion_id = ?")) {
-                ps.setInt(1, reparacionId);
-                ps.executeUpdate();
-            }
-            recalcularTotal(conn, reparacionId);
-            conn.commit();
-        } catch (SQLException e) {
-            rollbackSilencioso(conn);
-            throw DAOException.de(e);
-        } catch (DAOException e) {
-            rollbackSilencioso(conn);
-            throw e;
-        } finally {
-            cerrarSilencioso(conn);
-        }
-    }
-
-    // ---- utilidades compartidas por los procesos transaccionales ----
-
-    /** Bloquea la reparacion (FOR UPDATE) y devuelve su estado actual. */
-    static String estadoBloqueado(Connection conn, int reparacionId) throws SQLException {
-        try (PreparedStatement ps = conn.prepareStatement(
-                "SELECT estado FROM reparacion WHERE reparacion_id = ? FOR UPDATE")) {
+    public static String estadoBloqueado(Connection conn, int reparacionId)
+            throws SQLException {
+        String sql = "SELECT estado FROM reparacion " +
+                "WHERE reparacion_id = ? FOR UPDATE";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, reparacionId);
             try (ResultSet rs = ps.executeQuery()) {
                 if (!rs.next()) {
@@ -358,11 +286,12 @@ public class ReparacionesDAO {
             }
         }
     }
-
-    /** costo_total = costo_mano_obra + suma de subtotales de las piezas usadas. */
-    static void recalcularTotal(Connection conn, int reparacionId) throws SQLException {
-        String sql = "UPDATE reparacion SET costo_total = costo_mano_obra + COALESCE(" +
-                "(SELECT SUM(subtotal) FROM detalle_reparacion WHERE reparacion_id = ?), 0) " +
+    public static void recalcularTotal(Connection conn, int reparacionId)
+            throws SQLException {
+        String sql = "UPDATE reparacion SET costo_total = " +
+                "costo_mano_obra + COALESCE((" +
+                "SELECT SUM(subtotal) FROM detalle_reparacion " +
+                "WHERE reparacion_id = ?), 0) " +
                 "WHERE reparacion_id = ?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, reparacionId);
@@ -370,24 +299,22 @@ public class ReparacionesDAO {
             ps.executeUpdate();
         }
     }
-
-    static void rollbackSilencioso(Connection conn) {
-        try {
-            if (conn != null) {
+    public static void rollbackSilencioso(Connection conn) {
+        if (conn != null) {
+            try {
                 conn.rollback();
+            } catch (SQLException e) {
+                e.printStackTrace();
             }
-        } catch (SQLException ex) {
-            ex.printStackTrace();
         }
     }
-
-    static void cerrarSilencioso(Connection conn) {
-        try {
-            if (conn != null) {
+    public static void cerrarSilencioso(Connection conn) {
+        if (conn != null) {
+            try {
                 conn.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
             }
-        } catch (SQLException ex) {
-            ex.printStackTrace();
         }
     }
 }

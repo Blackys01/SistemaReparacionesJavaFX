@@ -57,7 +57,7 @@ public class ClienteDAO {
             } catch (SQLException ex) {
                 ex.printStackTrace();
             }
-            throw DAOException.de(e);
+            e.printStackTrace();
         } finally {
             try {
                 if (conn != null) {
@@ -93,7 +93,7 @@ public class ClienteDAO {
             } catch (SQLException ex) {
                 ex.printStackTrace();
             }
-            throw DAOException.de(e);
+            e.printStackTrace();
         } finally {
             try {
                 if (conn != null) {
@@ -126,7 +126,7 @@ public class ClienteDAO {
             } catch (SQLException ex) {
                 ex.printStackTrace();
             }
-            throw DAOException.de(e);
+            e.printStackTrace();
         } finally {
             try {
                 if (conn != null) {

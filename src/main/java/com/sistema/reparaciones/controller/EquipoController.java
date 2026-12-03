@@ -1,5 +1,4 @@
 package com.sistema.reparaciones.controller;
-import com.sistema.reparaciones.dao.DAOException;
 import com.sistema.reparaciones.dao.ClienteDAO;
 import com.sistema.reparaciones.dao.EquipoDAO;
 import com.sistema.reparaciones.database.Conexion;
@@ -128,12 +127,7 @@ public class EquipoController {
             mostrarAlerta(AlertType.WARNING, "Campos incompletos", "Selecciona un cliente y completa tipo, marca y modelo.");
             return;
         }
-        try {
-            equipoDAO.insertarEquipo(cliente.getClienteId(), tipo, marca, modelo, descripcion);
-        } catch (DAOException ex) {
-            mostrarAlerta(AlertType.ERROR, "Error", ex.getMessage());
-            return;
-        }
+        equipoDAO.insertarEquipo(cliente.getClienteId(), tipo, marca, modelo, descripcion);
         cargarEquipos();
         limpiarFormulario();
         mostrarAlerta(AlertType.INFORMATION, "Registro exitoso", "El equipo se guardó correctamente.");
@@ -153,12 +147,7 @@ public class EquipoController {
             mostrarAlerta(AlertType.WARNING, "Campos incompletos", "Selecciona un cliente y completa tipo, marca y modelo.");
             return;
         }
-        try {
-            equipoDAO.actualizarEquipo(equipoSeleccionado.getEquipoId(), cliente.getClienteId(), tipo, marca, modelo, descripcion);
-        } catch (DAOException ex) {
-            mostrarAlerta(AlertType.ERROR, "Error", ex.getMessage());
-            return;
-        }
+        equipoDAO.actualizarEquipo(equipoSeleccionado.getEquipoId(), cliente.getClienteId(), tipo, marca, modelo, descripcion);
         cargarEquipos();
         limpiarFormulario();
         mostrarAlerta(AlertType.INFORMATION, "Actualización exitosa", "El equipo se actualizó correctamente.");
@@ -174,12 +163,7 @@ public class EquipoController {
         confirmacion.setHeaderText(null);
         confirmacion.setContentText("¿Seguro que deseas eliminar el equipo seleccionado?");
         if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
-            try {
-                equipoDAO.eliminarEquipo(equipoSeleccionado.getEquipoId());
-            } catch (DAOException ex) {
-                mostrarAlerta(AlertType.ERROR, "Error", ex.getMessage());
-                return;
-            }
+            equipoDAO.eliminarEquipo(equipoSeleccionado.getEquipoId());
             cargarEquipos();
             limpiarFormulario();
             mostrarAlerta(AlertType.INFORMATION, "Eliminación exitosa", "El equipo se eliminó correctamente.");
