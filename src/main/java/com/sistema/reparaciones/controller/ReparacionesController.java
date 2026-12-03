@@ -60,8 +60,7 @@ public class ReparacionesController {
         cbEstado.setItems(FXCollections.observableArrayList(
                 "Pendiente",
                 "En proceso",
-                "Finalizada",
-                "Cancelada"
+                "Terminada"
         ));
         configurarTabla();
         configurarComboEquipo();
@@ -219,6 +218,10 @@ public class ReparacionesController {
         if (!validarCampos()) {
             return;
         }
+        BigDecimal manoObra = new BigDecimal(txtCostoManoObra.getText().trim());
+        BigDecimal total = txtCostoTotal.getText().isBlank()
+                ? manoObra
+                : new BigDecimal(txtCostoTotal.getText().trim());
         reparacionesDAO.insertarReparacion(
                 cbEquipo.getValue().getEquipoId(),
                 cbTecnico.getValue().getTecnicoId(),
@@ -230,8 +233,8 @@ public class ReparacionesController {
                 txtTipoReparacion.getText().trim(),
                 txtProblemaReportado.getText().trim(),
                 txtEstadoFisicoIngreso.getText().trim(),
-                new BigDecimal(txtCostoManoObra.getText().trim()),
-                new BigDecimal(txtCostoTotal.getText().trim())
+                manoObra,
+                total
         );
         mostrarMensaje(
                 "Registro",
@@ -252,6 +255,10 @@ public class ReparacionesController {
         if (!validarCampos()) {
             return;
         }
+        BigDecimal manoObra = new BigDecimal(txtCostoManoObra.getText().trim());
+        BigDecimal total = txtCostoTotal.getText().isBlank()
+                ? manoObra
+                : new BigDecimal(txtCostoTotal.getText().trim());
         reparacionesDAO.actualizarReparacion(
                 reparacionSeleccionada,
                 cbEquipo.getValue().getEquipoId(),
@@ -264,8 +271,8 @@ public class ReparacionesController {
                 txtTipoReparacion.getText().trim(),
                 txtProblemaReportado.getText().trim(),
                 txtEstadoFisicoIngreso.getText().trim(),
-                new BigDecimal(txtCostoManoObra.getText().trim()),
-                new BigDecimal(txtCostoTotal.getText().trim())
+                manoObra,
+                total
         );
         mostrarMensaje(
                 "Actualización",
@@ -369,7 +376,7 @@ public class ReparacionesController {
                 seleccionada.getFechaInicio(),
                 LocalDate.now(),
                 seleccionada.getTiempoEstimado(),
-                "Finalizada",
+                "Terminada",
                 seleccionada.getTipoReparacion(),
                 seleccionada.getProblemaReportado(),
                 seleccionada.getEstadoFisicoIngreso(),
@@ -392,8 +399,7 @@ public class ReparacionesController {
                 || txtTipoReparacion.getText().isBlank()
                 || txtProblemaReportado.getText().isBlank()
                 || txtEstadoFisicoIngreso.getText().isBlank()
-                || txtCostoManoObra.getText().isBlank()
-                || txtCostoTotal.getText().isBlank()) {
+                || txtCostoManoObra.getText().isBlank()) {
             mostrarMensaje(
                     "Validación",
                     "Completa los campos obligatorios."
@@ -401,19 +407,10 @@ public class ReparacionesController {
             return false;
         }
         try {
-            int tiempo = Integer.parseInt(
-                    txtTiempoEstimado.getText().trim());
-            BigDecimal manoObra = new BigDecimal(
-                    txtCostoManoObra.getText().trim());
-            BigDecimal total = new BigDecimal(
-                    txtCostoTotal.getText().trim());
-            if (tiempo < 0
-                    || manoObra.compareTo(BigDecimal.ZERO) < 0
-                    || total.compareTo(BigDecimal.ZERO) < 0) {
-                mostrarMensaje(
-                        "Validación",
-                        "El tiempo y los costos no pueden ser negativos."
-                );
+            int tiempo = Integer.parseInt(txtTiempoEstimado.getText().trim());
+            BigDecimal manoObra = new BigDecimal(txtCostoManoObra.getText().trim());
+            if (tiempo < 0 || manoObra.compareTo(BigDecimal.ZERO) < 0) {
+                mostrarMensaje("Validación", "El tiempo y el costo no pueden ser negativos.");
                 return false;
             }
         } catch (NumberFormatException e) {
