@@ -41,7 +41,7 @@ public class ReparacionesDAO {
                 reparaciones.add(reparacion);
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw DAOException.de(e);
         }
         return reparaciones;
     }
@@ -83,14 +83,14 @@ public class ReparacionesDAO {
             } catch (SQLException ex) {
                 ex.printStackTrace();
             }
-            e.printStackTrace();
+            throw DAOException.de(e);
         } finally {
             try {
                 if (conn != null) {
                     conn.close();
                 }
             } catch (SQLException e) {
-                e.printStackTrace();
+                throw DAOException.de(e);
             }
         }
     }
