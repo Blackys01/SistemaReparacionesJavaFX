@@ -65,7 +65,7 @@ Usuario `admin` — contraseña `Admin123`. Si aparece "Acceso Denegado" con las
 | Equipos | CRUD de equipos, ligados a un cliente |
 | Técnicos | CRUD de técnicos y su especialidad |
 | Piezas | CRUD del catálogo de piezas |
-| Reparaciones | CRUD de reparaciones; iniciar, finalizar y administrar las piezas usadas de la reparación seleccionada |
+| Reparaciones | CRUD de reparaciones; iniciar, finalizar y administrar las piezas usadas de la reparación seleccionada. Una reparación que tiene piezas usadas registradas no se puede eliminar (lo impide la llave foránea de `detalle_reparacion`) |
 | Reportes | Informes (ver más abajo) |
 
 Si una operación falla (dato duplicado, valor fuera de rango, registro con dependencias), la aplicación muestra un mensaje claro y no guarda nada.
@@ -74,11 +74,11 @@ Si una operación falla (dato duplicado, valor fuera de rango, registro con depe
 
 1. **Registrar pieza usada** (*Reparaciones > Piezas usadas...*): agrega o quita una pieza de una reparación y recalcula automáticamente `costo_total = costo_mano_obra + suma de subtotales`. No permite modificar reparaciones ya terminadas.
 2. **Iniciar reparación:** solo una reparación *Pendiente* pasa a *En proceso* y se registra la fecha de inicio.
-3. **Finalizar reparación:** solo una reparación *En proceso* pasa a *Terminada*, se registra la fecha de finalización y se recalcula el costo total.
+3. **Finalizar reparación:** solo una reparación *En proceso* pasa a *Terminada*, se registra la fecha de finalización. El costo total ya se mantiene actualizado al registrar o quitar piezas.
 
 ## Manejo de transacciones
 
-Todas las operaciones que modifican datos usan transacciones JDBC explícitas: `setAutoCommit(false)`, `commit()` al terminar y `rollback()` si ocurre cualquier error. Los errores se propagan como `DAOException` con un mensaje comprensible que la interfaz muestra al usuario.
+Todas las operaciones que modifican datos usan transacciones JDBC explícitas: `setAutoCommit(false)`, `commit()` al terminar y `rollback()` si ocurre cualquier error. Cuando la base de datos rechaza una operación (por ejemplo, al registrar piezas usadas), el error se convierte en una `DAOException` con un mensaje comprensible que la interfaz muestra al usuario.
 
 Ejemplo (`DetalleReparacionDAO.registrarPiezaUsada`), tres pasos que se confirman o se deshacen juntos:
 
@@ -92,7 +92,7 @@ conn.commit();                       // todo bien
 // catch -> conn.rollback();         // cualquier fallo: no queda nada a medias
 ```
 
-Otro ejemplo: al eliminar una reparación se borran, en la misma transacción, sus piezas usadas y la reparación.
+Las demás operaciones (altas, modificaciones y bajas de cada módulo, e iniciar y finalizar reparaciones) usan el mismo esquema: si la base rechaza la operación se ejecuta `rollback()` y no se guarda nada.
 
 ## Informes
 
